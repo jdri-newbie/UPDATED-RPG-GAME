@@ -42,7 +42,7 @@ public class UpgradController : MonoBehaviour
         {
             healthGrade++;
 
-            PlayerPrefs.SetInt("healthGrade", healthGrade);
+            GameController.SaveHealthGrade();
 
             Corn.singleton.health += Corn.singleton.healthPerUpgrade;
 
@@ -62,7 +62,7 @@ public class UpgradController : MonoBehaviour
         {
             damageGrade++;
 
-            PlayerPrefs.SetInt("damageGrade", damageGrade);
+            GameController.SaveDamageGrade();
 
             Corn.singleton.DecCrystals(damageGradePrice);
 
@@ -80,7 +80,7 @@ public class UpgradController : MonoBehaviour
         {
             fireRateGrade++;
 
-            PlayerPrefs.SetInt("fireRateGrade", fireRateGrade);
+            GameController.SaveFireRateGrade();
 
             Corn.singleton.DecCrystals(fireRateGradePrice);
 
