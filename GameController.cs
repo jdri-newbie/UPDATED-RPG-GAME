@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class GameController : MonoBehaviour
 {
+    // ================= SAVE =================
+
     public static void SaveLevel()
     {
         PlayerPrefs.SetInt("level", LevelController.level);
     }
 
-     // Save the number of crystals
     public static void SaveCrystals()
     {
         PlayerPrefs.SetInt("crystals", Corn.singleton.crystals);
@@ -15,16 +16,32 @@ public class GameController : MonoBehaviour
 
     public static void SaveHealthGrade()
     {
-        int healthGrade = PlayerPrefs.GetInt("healthGrade", 0);
-        PlayerPrefs.SetInt("healthGrade", healthGrade);
-        PlayerPrefs.Save(); // optional: ensures immediate write
+        PlayerPrefs.SetInt("healthGrade", UpgradController.healthGrade);
     }
 
-     public void ClearSave()
+    public static void SaveDamageGrade()
+    {
+        PlayerPrefs.SetInt("damageGrade", UpgradController.damageGrade);
+    }
+
+    public static void SaveFireRateGrade()
+    {
+        PlayerPrefs.SetInt("fireRateGrade", UpgradController.fireRateGrade);
+    }
+
+    // ================= CLEAR =================
+
+    public void ClearSave()
     {
         ClearLevel();
         ClearCrystals();
-        ClearHealthGrade(); 
+        ClearHealthGrade();
+        ClearDamageGrade();
+        ClearFireRateGrade();
+
+        PlayerPrefs.Save();
+
+        Debug.Log("Save Cleared!");
     }
 
     public static void ClearLevel()
@@ -32,7 +49,6 @@ public class GameController : MonoBehaviour
         PlayerPrefs.SetInt("level", 1);
     }
 
-     // Reset crystals to 0
     public static void ClearCrystals()
     {
         PlayerPrefs.SetInt("crystals", 0);
@@ -41,6 +57,15 @@ public class GameController : MonoBehaviour
     public static void ClearHealthGrade()
     {
         PlayerPrefs.SetInt("healthGrade", 0);
-        PlayerPrefs.Save(); // optional: ensures immediate write
+    }
+
+    public static void ClearDamageGrade()
+    {
+        PlayerPrefs.SetInt("damageGrade", 0);
+    }
+
+    public static void ClearFireRateGrade()
+    {
+        PlayerPrefs.SetInt("fireRateGrade", 0);
     }
 }
